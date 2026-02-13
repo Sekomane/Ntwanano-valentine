@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finding Ntwanano ❤️</title>
+
+<style>
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: Arial, sans-serif;
+}
+
+/* CANVAS */
+
+canvas {
+    position: absolute;
+}
+
+/* CENTER DESTINATION */
+
+.destination {
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+
+    text-align: center;
+    color: white;
+
+    opacity: 0;
+    transition: all 3s ease;
+
+}
+
+.destination.show {
+
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+
+}
+
+.name {
+
+    font-size: 50px;
+    font-weight: bold;
+
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ff4e8a,
+        0 0 40px #ff4e8a,
+        0 0 80px #ff4e8a;
+
+}
+
+.message {
+
+    margin-top: 20px;
+    font-size: 22px;
+    opacity: 0.9;
+
+}
+
+/* INTRO TEXT */
+
+.intro {
+
+    position: absolute;
+    width: 100%;
+    top: 45%;
+    text-align: center;
+    color: white;
+    font-size: 28px;
+    opacity: 1;
+    transition: opacity 2s;
+    cursor: pointer;
+
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="space"></canvas>
+
+<div class="intro" id="intro">
+Click anywhere to begin the journey...
+</div>
+
+<div class="destination" id="destination">
+
+    <div class="name">Ntwanano ❤️</div>
+
+    <div class="message">
+    No matter how far I travel in this universe,<br>
+    my heart always finds you.<br><br>
+    Happy Valentine's Day ❤️
+    </div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="song" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const canvas = document.getElementById("space");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+let speed = 0;
+let maxSpeed = 20;
+let slowingDown = false;
+let started = false;
+
+/* CREATE STARS */
+
+for (let i = 0; i < 800; i++) {
+
+    stars.push({
+
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        z: Math.random() * canvas.width
+
+    });
+
+}
+
+/* DRAW */
+
+function draw() {
+
+    ctx.fillStyle = "black";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "white";
+
+    for (let star of stars) {
+
+        if (started) star.z -= speed;
+
+        if (star.z <= 0) {
+
+            star.z = canvas.width;
+
+        }
+
+        let x = (star.x - canvas.width/2) * (canvas.width / star.z) + canvas.width/2;
+        let y = (star.y - canvas.height/2) * (canvas.width / star.z) + canvas.height/2;
+
+        let size = (1 - star.z / canvas.width) * 3;
+
+        ctx.fillRect(x, y, size, size);
+
+    }
+
+}
+
+/* ANIMATION */
+
+function animate() {
+
+    if (started) {
+
+        if (!slowingDown) {
+
+            speed += 0.1;
+
+            if (speed >= maxSpeed) {
+
+                slowingDown = true;
+
+                setTimeout(showDestination, 2000);
+
+            }
+
+        } else {
+
+            speed -= 0.05;
+
+            if (speed <= 0) speed = 0;
+
+        }
+
+    }
+
+    draw();
+
+    requestAnimationFrame(animate);
+
+}
+
+animate();
+
+/* START EXPERIENCE + PLAY MUSIC */
+
+document.addEventListener("click", function() {
+
+    if (!started) {
+
+        started = true;
+
+        document.getElementById("intro").style.opacity = 0;
+
+        const music = document.getElementById("song");
+
+        music.volume = 0.7;
+
+        music.play().catch(()=>{});
+
+    }
+
+});
+
+/* SHOW FINAL */
+
+function showDestination() {
+
+    setTimeout(()=>{
+
+        document.getElementById("destination").classList.add("show");
+
+    },2000);
+
+}
+
+/* RESIZE */
+
+window.onresize = () => {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+};
+
+</script>
+
+</body>
+</html>
